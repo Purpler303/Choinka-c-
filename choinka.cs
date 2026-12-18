@@ -55,6 +55,8 @@ for (int f = 0; f < 6; f++)
     {
         Console.WriteLine(new string(' ', w - 1) + "|_|");
     }
+    Console.ForegroundColor= ConsoleColor.White;
     Environment.Exit(0); 
 }
+Console.ResetColor();
 Console.ResetColor();
