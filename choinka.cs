@@ -1,96 +1,60 @@
-﻿using System.Reflection.Metadata;
-using System.Runtime.InteropServices;
-Random n = new Random();
-int r = n.Next(1, 5);
+﻿Random n = new Random();
 Console.WriteLine("Podaj liczbę pięter choinki");
-int b = 2;
-int c = 1;
-int d = 1 ;
-string p = "";
-if (r == 1)
+if (!int.TryParse(Console.ReadLine(), out int a))
 {
-   p = "%";
-}
-else if (r == 2)
-{
-   p = "#";
-}
-else if (r == 3)
-{
-   p = "@";
-}
-else
-{
-   p = " ";
-}
-try
-{ 
-  int  a = int.Parse(Console.ReadLine());
-    if (a <16 && a>2)
-    {
-        do
-        {
-            Console.Clear();
-            Console.ForegroundColor = ConsoleColor.DarkYellow;
-            Console.WriteLine();
-
-            c = 1;
-            do
-            {
-                Console.Write(" ");
-                c = c + 1;
-            }
-            while (c <= a);
-            Console.Write("\t    *");
-            Console.ForegroundColor = ConsoleColor.Green;
-            if (a < 6)//2 piętra pnia
-            {
-                c = 3;
-                Console.WriteLine();
-                do
-                {
-                    Console.Write(" ");
-                    c = c + 1;
-                }
-                while (c <= a);
-                Console.WriteLine("\t   / \\");
-                if ( a > 2);
-                {
-                    
-                    Console.WriteLine("\t  /___\\ ");
-                    Console.Write($"\t /  ");
-                    Console.Write(p);
-                    Console.Write("  \\ ");
-                    r = n.Next(1,5);if (r == 1){p = "%";}else if (r == 2){p = "#";}else if (r == 3){p = "@";}else{p = " ";}Console.Write(p);
-                    if (a > 3)
-                    {
-                        Console.Write($"\n\t/_______\\");
-                    }
-                }
-            }
-            else if (a > 5 && a < 10)//3 poziomy pnia
-            {
-
-            }
-            else if (a > 9 && a < 16)//4 poziomy pnia
-            {
-
-            }
-            b = 0;
-        }
-        while (b > 1);
-        Console.ForegroundColor = ConsoleColor.White;
-    }
-    else if (a < 3) {
-        Console.WriteLine("choinka jest za mała");
-    }
-    else
-    { 
-        Console.WriteLine("Choinka jest za duża i nie powstanie");
-    }
-}
-catch (Exception)
-{
-    Console.Clear();
     Console.WriteLine("Nie podano liczby");
+    return;
 }
+if (a < 3)
+{
+    Console.WriteLine("choinka jest za mała");
+    return;
+}
+if (a > 15)
+{
+    Console.WriteLine("Choinka jest za duża i nie powstanie");
+    return;
+}
+int p = a < 6 ? 2 : a < 10 ? 3 : 4;
+int pien = p;
+int w = 2 * p + 2;
+Console.Clear();
+for (int f = 0; f < 6; f++)
+{
+    Console.ForegroundColor = ConsoleColor.DarkYellow;
+    Console.WriteLine(new string(' ', w) + (f % 2 == 0 ? "*" : "+"));
+    Console.ForegroundColor = ConsoleColor.Green;
+    for (int l = 1; l <= p; l++)
+    {
+        for (int j = 0; j < l + 2; j++)
+        {
+            int s = l + j;
+            Console.Write(new string(' ', w - s) + "/");
+            for (int k = 0; k < 2 * s - 1; k++)
+            {
+                if (j == l + 1)
+                {
+                    Console.Write('_');
+                }
+                else if (n.Next(7) == 0)
+                {
+                    Console.ForegroundColor = ConsoleColor.Cyan;  
+                    Console.Write("%#@o"[n.Next(4)]);
+                    Console.ForegroundColor = ConsoleColor.Green;
+                }
+                else
+                {
+                    Console.Write(' ');
+                }
+            }
+            Console.WriteLine("\\");
+        }
+    }
+    Console.ForegroundColor = ConsoleColor.DarkYellow;
+    for (int t = 0; t < pien; t++)
+    {
+        Console.WriteLine(new string(' ', w - 1) + "|_|");
+    }
+    Environment.Exit(0); 
+}
+Console.ResetColor();
